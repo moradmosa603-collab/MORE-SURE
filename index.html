@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مذاكرة كويست</title>
+<meta name="claude:search" content="موقع مذاكرة لطلاب أولى وتانية ثانوي بنظام البكالوريا المصرية. الطالب يختار صفه ومساره ومادته ويفتح الدرس فيطلع له شرح وكروت مراجعة واختبار قصير بالذكاء الاصطناعي، ويلون مستواه في كل درس. يشبه تطبيقات خرائط المذاكرة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>مذاكرة كويست</h1>
+<p class="sub">اختار صفك ومادتك، وافتح أي درس: شرح وكروت مراجعة واختبار قصير.</p>
+<div class="bar"><label for="ex">امتحانك إمتى؟</label><input type="date" id="ex"><span id="left"></span></div>
+<div id="g" class="row"></div><div id="t" class="row"></div><div id="s" class="row"></div>
+<p id="hint" class="sub" hidden>في كل مسار بتذاكر مادة تخصص واحدة من الاتنين، واختار اللي بتدرسها.</p>
+<div class="legend"><span><i class="dot red"></i>ضعيف</span><span><i class="dot yellow"></i>متوسط</span><span><i class="dot green"></i>متقن</span><span><i class="dot"></i>لسه ما اتقيّمش</span></div>
+<div id="l"></div>
+<section id="plan" hidden><b>جدول المذاكرة ووضع الطوارئ</b><div class="row"><label for="hrs">ساعات المذاكرة في اليوم</label><input type="number" id="hrs" min="1" max="10" value="2"><button id="mk">اعمل جدول المذاكرة</button><button id="em">🚨 وضع الطوارئ</button></div><div id="pout"></div></section>
+<section id="panel" hidden></section>
+<p class="warn">أسماء الدروس مبنية على فهارس كتب الوزارة المنشورة للترم الأول 2026/2027، وبعضها على مستوى الموضوعات. الشرح والأسئلة مولّدة بالذكاء الاصطناعي وممكن تختلف عن صياغة الوزارة، فراجع كتاب المدرسة دايمًا.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
