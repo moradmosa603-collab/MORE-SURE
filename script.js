@@ -1,12 +1,35 @@
-// ===== الذكاء الاصطناعي =====
-// داخل claude.ai بيشتغل مباشرة. لو هترفع الموقع على استضافة خاصة بيك،
-// استبدل الجزء الخاص بـ fetch برابط الخادم (backend) بتاعك اللي بيكلم Claude API.
-// لازم الخادم يرجّع JSON فقط (نفس الشكل المطلوب في الـ prompt).
-async function callAI(prompt){
-  if(window.claude){const sm=await window.claude.use('sample');if(!sm)throw{code:'not_granted'};return sm.json(prompt,{cache:false})}
-  // const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
-  // if(!r.ok)throw new Error('AI request failed');return r.json();
-  throw{code:'no_ai'}
+// ==========================================
+// 1. ضع مفتاح Gemini API الخاص بك هنا
+// ==========================================
+const GEMINI_API_KEY = "AQ.Ab8RN6I3UW7T8W2Y5KAPPp4rcHvdFBOKYxGLY57o2P3HT5iK2A";
+const GEMINI_MODEL = "gemini-2.5-flash";
+
+async function callAI(prompt) {
+  if (!GEMINI_API_KEY || GEMINI_API_KEY.includes("ضع_مفتاح_API")) {
+    throw { code: "no_ai" };
+  }
+
+  const url = https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)};
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }]
+    })
+  });
+
+  if (!res.ok) {
+    throw new Error("AI request failed");
+  }
+
+  const data = await res.json();
+  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!text) {
+    throw new Error("Empty AI response");
+  }
+
+  return text.trim();
 }
 
 const none=n=>({n,u:null});
